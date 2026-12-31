@@ -114,10 +114,22 @@
                 const font = () => x.font = `700 ${s}px 'Noto Sans','Noto Sans Bengali',sans-serif`;
                 font();
                 while (x.measureText(name).width > 246 && s > 9) { s -= .5; font(); }
-                x.fillStyle = '#6e1119';
+                // Golden shadow for highlighted name
+                x.save();
                 x.textAlign = 'center';
                 x.textBaseline = 'alphabetic';
+                x.font = `700 ${s}px 'Noto Sans','Noto Sans Bengali',sans-serif`;
+
+                x.shadowColor = 'rgba(165, 15, 28, 0.30)';
+                x.shadowBlur = 5;
+                x.shadowOffsetX = 1;
+                x.shadowOffsetY = 2;
+
+                // Main name color
+                x.fillStyle = '#9B1422';
                 x.fillText(name, 432, 1028, 493);
+
+                x.restore();
             }
             o.src = c.toDataURL('image/jpeg', .93);
             d.disabled = !name;
